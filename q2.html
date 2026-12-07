@@ -14,13 +14,10 @@
     Description:
     <input type="text" id="description"><br><br>
 
-    Index:
-    <input type="number" id="index"><br><br>
-
     <button onclick="add()">Add</button>
     <button onclick="view()">View</button>
     <button onclick="update()">Update</button>
-    <button onclick="clr()">Delete</button>
+    <button onclick="del()">Delete</button>
     <button onclick="total()">Total</button>
 
     <div id="output"></div>
@@ -33,17 +30,17 @@
 
         function add() {
 
-             a = document.getElementById("amount").value;
-            d = document.getElementById("description").value;
+            let a = document.getElementById("amount").value;
+            let d = document.getElementById("description").value;
 
-             exp = {
+            let obj = {
                 amount: a,
                 description: d
             };
 
-            expenses.push(exp);
+            expenses.push(obj);
 
-            document.write("Added");
+            alert("Added");
         }
 
 
@@ -51,11 +48,11 @@
 
             document.getElementById("output").innerHTML = "";
 
-            for( i = 0; i < expenses.length; i++) {
+            for(let i = 0; i < expenses.length; i++) {
 
-                 li = document.createElement("li");
+                let li = document.createElement("li");
 
-                li.textContent = i + " " + expenses[i].description + " " + expenses[i].amount;
+                li.textContent = expenses[i].description + " " + expenses[i].amount;
 
                 document.getElementById("output").appendChild(li);
 
@@ -65,25 +62,26 @@
 
         function update() {
 
-            let i = document.getElementById("index").value;
+            let i = prompt("Enter index");
 
-            let a = document.getElementById("amount").value;
-            let d = document.getElementById("description").value;
+            let a = prompt("Enter new amount");
+
+            let d = prompt("Enter new description");
 
             expenses[i].amount = a;
             expenses[i].description = d;
 
-            document.write("Updated");
+            alert("Updated");
         }
 
 
-        function clear() {
+        function del() {
 
-            let i = document.getElementById("index").value;
+            let i = prompt("Enter index");
 
             expenses.splice(i, 1);
 
-            document.write("Deleted");
+            alert("Deleted");
         }
 
 
